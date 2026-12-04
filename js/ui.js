@@ -8,8 +8,6 @@ const errorText = document.getElementById("error-text");
 const retryBtn = document.getElementById("retry-btn");
 const emptyEl = document.getElementById("empty");
 const listEl = document.getElementById("todo-list");
-
-// Show only the sections named in `visible`, hide the rest.
 function showOnly(visible) {
   loadingEl.hidden = !visible.includes("loading");
   errorEl.hidden = !visible.includes("error");
@@ -31,7 +29,6 @@ export function showFormMessage(message) {
   formMessage.textContent = message;
   formMessage.hidden = message === "";
 }
-
 export function clearForm() {
   input.value = "";
   input.focus();
@@ -41,8 +38,6 @@ export function updateCount(todos) {
   const done = todos.filter((todo) => todo.completed).length;
   countEl.textContent = done + " of " + todos.length + " completed";
 }
-
-// Rebuilds the whole list from the data every time it is called.
 export function renderTodos(todos, handlers) {
   listEl.replaceChildren();
   updateCount(todos);
@@ -80,7 +75,6 @@ export function renderTodos(todos, handlers) {
   showOnly(["list", "count"]);
 }
 
-// Event hooks: main.js passes in what should happen.
 export function onFormSubmit(handler) {
   form.addEventListener("submit", (event) => {
     event.preventDefault();
